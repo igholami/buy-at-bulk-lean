@@ -1,0 +1,620 @@
+{
+  "repository": "https://github.com/mahdi-jfri/MinCostFlowAlmostLinear",
+  "commit": "ed429e34c6c83449d922cad76e1cb47f26d7c4bf",
+  "upstream_lean": "4.35.0-rc3",
+  "local_lean": "4.34.0",
+  "proof_changes": [],
+  "modules": [
+    {
+      "upstream_path": "MinCostFlow/IPM/IntegralOptimum.lean",
+      "local_path": "IPM/IntegralOptimum.lean",
+      "upstream_sha256": "8d073c9f5539b14c15c4bcbfd65f3962671ccc5709af1dddcad37e3f4156da04",
+      "local_sha256": "2950ea4a4dd03a55704b5b6c9d6153446423e2f97b2c1f298feac1e0b35f512c",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/IntegralOptimality.lean",
+      "local_path": "Scaling/IntegralOptimality.lean",
+      "upstream_sha256": "609c6af02bdd4d37953ef1cf742e8f2d46a6bc1c6fc8a805a6e6c4fa3b57865b",
+      "local_sha256": "fc2c28873749666f1b9ce39d66cc81f6d76cf385cb5facb541367795b7b95c64",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/StrongDuality.lean",
+      "local_path": "Scaling/StrongDuality.lean",
+      "upstream_sha256": "7fac56fbb08b0f71c0f8ae18c0ef3b43af8c9c5f8537ea31595bd6fb532423ab",
+      "local_sha256": "14b9eff521c0f6d7ea62c804cf9dd657e1923d2273bb370ef951f6e96646abf1",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/IPM/FractionalCycle.lean",
+      "local_path": "IPM/FractionalCycle.lean",
+      "upstream_sha256": "853ff868b45649a2162406012b7a6734d63dd09ed86f1ea180c15c889a414817",
+      "local_sha256": "790b8734086382eb94dbe895ec01399a7831436763c4dd2f1619d82484dd7813",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/IPM/Optimum.lean",
+      "local_path": "IPM/Optimum.lean",
+      "upstream_sha256": "9c42cfe2615fc3266a9bc33792ae8bc88e76b4b5f5919bc7d3cc9a448f36bcfa",
+      "local_sha256": "15cba3238fcd8ed3a095d3a871921df0e0e27f6840abdd422d599874ba7fd928",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleScatter.lean",
+      "local_path": "Scaling/CycleScatter.lean",
+      "upstream_sha256": "5da26ca490aa0b484aaf440647e67284956d1c019baa66e3ca83b7962d89564c",
+      "local_sha256": "3ff2ccb2fc108f06db36730f326757642ded828b39fcd0e36c9d6401856f767d",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleSum.lean",
+      "local_path": "Scaling/CycleSum.lean",
+      "upstream_sha256": "0829f2c9df0ab03578cb1b37f77f547867f27f142136cf2df0c7ba6e31bef5cf",
+      "local_sha256": "6fe1171dddd9290b43519f9c8fb7c6dafdd3eb49cc4632c9d257a4f5ff1546ed",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/DualCertificate.lean",
+      "local_path": "Scaling/DualCertificate.lean",
+      "upstream_sha256": "7a235a40b8f345db0e7c5be314a66df954c98e3a27f31430d6d9b85836c37f67",
+      "local_sha256": "3b3c6a01c5d6997bb531458c5dff9e08c290016964687f9459e707b214d7cba9",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/FiniteIntegralMinimum.lean",
+      "local_path": "Scaling/FiniteIntegralMinimum.lean",
+      "upstream_sha256": "0ffb31ae97deb0e88b201629c2163b5c0317025306cf6af3b5bebeb2039067e3",
+      "local_sha256": "b3d5129e7d9fb49f29e5d15bbab2aaf45174ebeeb0e2a56cb4a811c249ae1dd1",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ResidualGap.lean",
+      "local_path": "Scaling/ResidualGap.lean",
+      "upstream_sha256": "36c424b0515a741fae62b0cc136dadcfc6229047d94d03ab4cb681e337d20501",
+      "local_sha256": "723729812085a136b49047a3d510e4b3b4d766f4029aac15af9454279dc02a56",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ResidualPotential.lean",
+      "local_path": "Scaling/ResidualPotential.lean",
+      "upstream_sha256": "c46482102fc224b4245f7766c46e12c54e1982c4efbf44be2cffaa07fa2d7321",
+      "local_sha256": "c14daf5b8f45a54cf078a4aee73c125aaebde821dcfe95e2dc8331a80e4e050f",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ResidualReduction.lean",
+      "local_path": "Scaling/ResidualReduction.lean",
+      "upstream_sha256": "6bb8bc83ba4080b9b80544fadef93852de5012c6f25821c128d42210380c1aaa",
+      "local_sha256": "c8b4084d84dd9f2100b3821ea2b7bb904f1ff700ea168f7a48e14f3bfc3ca536",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/IPM/Definitions.lean",
+      "local_path": "IPM/Definitions.lean",
+      "upstream_sha256": "d5d1890240d123db97b41006f222b8bde3b5f61f571cb29dc120b29d36626388",
+      "local_sha256": "8ceb9e3136b26a5321ebe90a09a3dec3fa7c6131706ed807f4a3cf6731f47c21",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Rounding/Rounding.lean",
+      "local_path": "Rounding/Rounding.lean",
+      "upstream_sha256": "29503aa6bef1de7cda8f50d292c3c171215c9176f2d365915f474a3c86a91614",
+      "local_sha256": "cc689b2e67bb36b3cc532af4d76979e4c72df1dbc3b431a038f874c07addd246",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CapacitySolverModel.lean",
+      "local_path": "Scaling/CapacitySolverModel.lean",
+      "upstream_sha256": "87da57afa6021986317d7842dc099466ee54c837284daa222cedf44c37c24d59",
+      "local_sha256": "efcbeeb7324faee988e3859997670449f6cd7e908e349f7412989f19f5273e52",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/Circulation.lean",
+      "local_path": "Scaling/Circulation.lean",
+      "upstream_sha256": "4197a6e1b83173387f1fa19650282503bfab02d1628b5779b3b66c326d9f4ca4",
+      "local_sha256": "4b4b576543eefdff50ff3b226f9996371a7dc74b64adbc29d99464337c5e06f6",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleDecomposition.lean",
+      "local_path": "Scaling/CycleDecomposition.lean",
+      "upstream_sha256": "edaf0cb181e7304fed5d829c737d143f9f056ae472b10362e80bfab909d68108",
+      "local_sha256": "644f02bf5e3fa6a8ba01afefcdfe65a3356613f65ab192ae6cb443b992171e4e",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleScanCorrectness.lean",
+      "local_path": "Scaling/CycleScanCorrectness.lean",
+      "upstream_sha256": "fd630c0deea48844f750621746a5a776793ff82a628f31cca710e9b55758ffb7",
+      "local_sha256": "8232c63bc14f3548e860aebfe03645b6459022727e5e8b29cf49bd30de2840dd",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ReductionAlgorithm.lean",
+      "local_path": "Scaling/ReductionAlgorithm.lean",
+      "upstream_sha256": "a64c90acff7380d5326dc42239ca2d0f1a61b9ef1e297eb92721a3d168f0fb8b",
+      "local_sha256": "359b1d6a0677f777f0c8c5c693121b743511a61ad33341896e9886e13512a33d",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/Residual.lean",
+      "local_path": "Scaling/Residual.lean",
+      "upstream_sha256": "23618d9d086c08b800688fe6a2059c4489727f15d32f9b4efa8f0843f5952489",
+      "local_sha256": "4e9517ac0320572b402a0e487e9d6ac6dd1fb623ea498d99d3bcad670b3d88f2",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/Scatter.lean",
+      "local_path": "Scaling/Scatter.lean",
+      "upstream_sha256": "8e55b9581e4d3587b8bf64e7828004a60903fa2e02969562d8a34520bae108d1",
+      "local_sha256": "14a3adbcaa7478b519848b70747d9a4696aa96d250f43239e0e4e5762e240d04",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/WalkShortening.lean",
+      "local_path": "Scaling/WalkShortening.lean",
+      "upstream_sha256": "ddf5622b1c617a3ee5ab60316babb327728f5a5402e95a781417b3894aa2e2bf",
+      "local_sha256": "248769475785a8a0430667c85be8b69ad60a0b162ff95cfa0ed9be19d5fc0e3c",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Rounding/Walks.lean",
+      "local_path": "Rounding/Walks.lean",
+      "upstream_sha256": "634dab029bfdccfaef80cbfedc59d62f7bd746368f85694d6214e7f81f7966f6",
+      "local_sha256": "cc95a9e8654d8d64593d1ce58c6a8d256bbdf2cb5a6b40a4260f91f39233fc54",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CallLoop.lean",
+      "local_path": "Scaling/CallLoop.lean",
+      "upstream_sha256": "4779eab7cbfb210407ed95b87885e1429b27e1afe32a13750faf54058b2e0277",
+      "local_sha256": "a189c62b6b4376b27d95bcd93a7008539693ea57d69af67810fe23e71620519a",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CapacityRounding.lean",
+      "local_path": "Scaling/CapacityRounding.lean",
+      "upstream_sha256": "78ad88c6ea10c2b937c5d49e36569cacd4048ccb7f98c4f68424a24083416721",
+      "local_sha256": "1168253f9cb26ac5fc06cb2e957ce4d0e0b99eb28f41f4703859ca82281e8c3f",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleEdgeMembership.lean",
+      "local_path": "Scaling/CycleEdgeMembership.lean",
+      "upstream_sha256": "a6f429eedca018c47d84fe6b9c48d1759ae2fcb31cc1ac0ed0108e03f9d9d9f4",
+      "local_sha256": "0640422fac369377302833a31db9223ba7b69c29728df428937b2d826d8373fb",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleExtractionCost.lean",
+      "local_path": "Scaling/CycleExtractionCost.lean",
+      "upstream_sha256": "80e8fa7af92ae89fa4fec8c7662c6b7e651e733706aa61d385af088c4f999f87",
+      "local_sha256": "abe7771bff4dd087d32eaabfb7a59f6c2224071a5100b2a70a79f9f0b4c9f982",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleScanFacts.lean",
+      "local_path": "Scaling/CycleScanFacts.lean",
+      "upstream_sha256": "45bf00096539098029ef786c3e38b9a680d82b6b5441dc415e71dd9c64ae676b",
+      "local_sha256": "b888b3388b0ca2332c2d37e34952013c186bf001ee9425dda338e6bae8ec77ae",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleSubtraction.lean",
+      "local_path": "Scaling/CycleSubtraction.lean",
+      "upstream_sha256": "07a811105ee79b5484e3e37232ce53f71f4d8a38d575033aa31d676b1b642e3b",
+      "local_sha256": "357523fb743352bd306c6099a9f61d2013a38b7bf343d90c2467b30efa273299",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/DemandScan.lean",
+      "local_path": "Scaling/DemandScan.lean",
+      "upstream_sha256": "3a1d09642563c86bb02f3a79c6d22d60c4499a9506d5b4f40055c0e9a257a124",
+      "local_sha256": "2ee98d5e94b808ad150972b8fd743532187bf3302a24fb1bb1cd54eddc360555",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/DirectedWalk.lean",
+      "local_path": "Scaling/DirectedWalk.lean",
+      "upstream_sha256": "91e6008f3d373cf6639262c47f9a3b77b19adf214c295fbb396c12fac4b2a36c",
+      "local_sha256": "83d2b419c76561a010b29e354bf99c7113a0599024c9b268e15c5a51e5ba7511",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/GeneralFlowReduction.lean",
+      "local_path": "Scaling/GeneralFlowReduction.lean",
+      "upstream_sha256": "5485241c6dc7107466cca2aecf8df90e66b8592b24ab365a42fd2a2754527163",
+      "local_sha256": "393eb8259f3600b3a702fd2fc30e6b21c4786f614ea2159e92c56c3d1ec9eb6e",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/SolverAdapter.lean",
+      "local_path": "Scaling/SolverAdapter.lean",
+      "upstream_sha256": "4345625bfaf39cf21c316d7dda7fa209ac8d960ac2986ed13a96385b946f9c08",
+      "local_sha256": "cdb889aa844ef46cf77abc5a115462db402a95ecd8e75433e9b4c2653cc091c7",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/WalkRepeatPeel.lean",
+      "local_path": "Scaling/WalkRepeatPeel.lean",
+      "upstream_sha256": "844333d2baab9bb86c8f1b9e4f66ed1fb9f5799e67c685066e12400e1f8ce753",
+      "local_sha256": "f1145ade6730e79b26ebf69c42c3af54773b5f436ea383803216357d1ceb916c",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Statement/Problem.lean",
+      "local_path": "Statement/Problem.lean",
+      "upstream_sha256": "01624218a433570e86bcaec8bb45f27af991d12d8f3db9a5570d252d2c8d1841",
+      "local_sha256": "f5152a8b642a0547e1686c4f4e7713207cd6557fd097dce851e877352e25d96a",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleExtractionModel.lean",
+      "local_path": "Scaling/CycleExtractionModel.lean",
+      "upstream_sha256": "6fa981a6afa3f822aac904a37da4347d8f89ca6f389cb78e47361a9234ab1ca1",
+      "local_sha256": "b88050b820edcc16ed1c5107c9d628bff31f0bc693868c6b43dac8426724cbc9",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleNormalSteps.lean",
+      "local_path": "Scaling/CycleNormalSteps.lean",
+      "upstream_sha256": "330747836df2943d1bdbab5bea53951545e94c0b7ccb23df76d298e9e278902d",
+      "local_sha256": "376ea3029c2281bf87824181388fd5f1b7a8e5445552139b6f5da57918b6558a",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleOutgoing.lean",
+      "local_path": "Scaling/CycleOutgoing.lean",
+      "upstream_sha256": "49425880a323099094292496d1da819d391f1c26075a5185af8336d7b2a4a9fc",
+      "local_sha256": "f9a72c347f9ce5659fbfb72c476628ee0d7dd787a6f5b415193851614948cc91",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleRunComposition.lean",
+      "local_path": "Scaling/CycleRunComposition.lean",
+      "upstream_sha256": "779b22cd60a06d9c49f56739297c9b1a11e063a44eb301d77a20d2108499c266",
+      "local_sha256": "61fbcb3cafa762722e3aafe998cf12c3fcb4b64dbc25a8e231092977cd22958c",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/DemandReduction.lean",
+      "local_path": "Scaling/DemandReduction.lean",
+      "upstream_sha256": "865268fd002233f11052c10e8fabd6ff22d7b7783f6ab00dcade3ed3d919c154",
+      "local_sha256": "261e6d701375a2785b9e534ae6dc872501b463009f31aaada2bb2a342aa50783",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/FlowReduction.lean",
+      "local_path": "Scaling/FlowReduction.lean",
+      "upstream_sha256": "d7892d662a85713bd16b8c448082ec7926977f0eb6d1ef28d5db5b2359bb3955",
+      "local_sha256": "607c233e8a484fb580f06eb293b49e204edfcfb844d9d52e3d4664f9e59d2b0f",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/PeelFrameRun.lean",
+      "local_path": "Scaling/PeelFrameRun.lean",
+      "upstream_sha256": "88e1845b41061ed33aa25606b9619b54c3ae008ff10a53db1add0052453b86b7",
+      "local_sha256": "f426d04a7afa91a9f6f53a78c6cafc72e5fd7fd2ab5f49bfb53f76614c64498f",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/PositiveCapacities.lean",
+      "local_path": "Scaling/PositiveCapacities.lean",
+      "upstream_sha256": "c95e5a4d7ec57d06d2529465c97fe458f1484284f4af613f6af249b49e7ea08e",
+      "local_sha256": "3a4f39146c7567a3a4df4efece05eeae4c9251801ef9f0be5c9787931daa4454",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/StackWalkBalance.lean",
+      "local_path": "Scaling/StackWalkBalance.lean",
+      "upstream_sha256": "f07bc0245d4c781b14e238881e32f3ce1e5c1b707d7acbf9610d2e03a57627d1",
+      "local_sha256": "97247c3b0cb23898bf46f86eb28b6730f2825f7d298d5080ca0b6bb4aa3a4d48",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/SupportWalkConversion.lean",
+      "local_path": "Scaling/SupportWalkConversion.lean",
+      "upstream_sha256": "bd8cd940a5a21d29a4a354ce8b9c12e43dab14be61a8db88114405bba3e06f92",
+      "local_sha256": "22188ea03a6f8fe9b13b5b44147152f0a44b08cd075e5d8176593a79d028fb79",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/AdjacencyMembership.lean",
+      "local_path": "Scaling/AdjacencyMembership.lean",
+      "upstream_sha256": "5acfe1ed60a55568f51ee495ead9ae852e51082d1ebbe06b7f1684b8b5e9eb69",
+      "local_sha256": "74721a54f27796fac061a00d892e77add3548a67d7fe761f3c1b1173039cbb12",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/AdjacencyScan.lean",
+      "local_path": "Scaling/AdjacencyScan.lean",
+      "upstream_sha256": "56069d46a90df7da318273252d6f866616757c3fb5db593e77228134eddd3f1e",
+      "local_sha256": "fd9248f57a9d172ccd7957e571edf56c8a71f4a67fa213cb5391a57873a7c169",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/CycleFrames.lean",
+      "local_path": "Scaling/CycleFrames.lean",
+      "upstream_sha256": "07d68d84632653cf55f999de29001e6a932eb631ee7fbfc502cab7b46fc9f36d",
+      "local_sha256": "4f9fd609308d43a25df9cac69db0f177730399206a30b56c624b18b2d0975a5c",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/PeelFrameStep.lean",
+      "local_path": "Scaling/PeelFrameStep.lean",
+      "upstream_sha256": "7dda81f60554cea66c41b4b04131e55bf986857f778ef9d43482b35779115b19",
+      "local_sha256": "45b07df7f697c1bb4bcfae7917a4fe787a90c87aec7bd5c68d6b3db77eb31861",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/RemainingAdjacencyFlow.lean",
+      "local_path": "Scaling/RemainingAdjacencyFlow.lean",
+      "upstream_sha256": "bd08e6028d0124d6b395db5932a74efea0454f2430e996cdd1024c7c9cd0afa7",
+      "local_sha256": "0cf5e250550b2dd2edf65edd8a1c0c2d7283608662093d4d56c3cf312abf9336",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/SupportCycle.lean",
+      "local_path": "Scaling/SupportCycle.lean",
+      "upstream_sha256": "1b5dd872930af530771dbf84f5a353ca023bbece0c7d28e8c630cdefd6292fe8",
+      "local_sha256": "7649890166dc0578e47cdd03f5742b8a36a5f1c9209fed7ca960a0fa95a1503d",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/WalkEdgeLists.lean",
+      "local_path": "Scaling/WalkEdgeLists.lean",
+      "upstream_sha256": "0f463116bdb92f2f8aaccf6eb392d4f9f2e17de9d0ef0e9f612efb95ebb444f8",
+      "local_sha256": "4c4ad56796a85f8b8e23cd66b750d0d8a5086fc3e0b040e7cb90f0728d1ab8ad",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/AdjacencyCounts.lean",
+      "local_path": "Scaling/AdjacencyCounts.lean",
+      "upstream_sha256": "1389ed11553dbec320d8d50408e7091ab5dc6e15b64ce5347759f2bd61f42e70",
+      "local_sha256": "2dcebf45dfbc9e0fdf55e72ad669fd9c8b4b7354a3f35c3c456d48bbecdff4c5",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ExpensiveArcs.lean",
+      "local_path": "Scaling/ExpensiveArcs.lean",
+      "upstream_sha256": "158ce8ebf6de85d5efc935f619d02651fc12e5f9150801e36b1831ca6aa0db86",
+      "local_sha256": "b347d2c6e5dfe2c8698af4ac00f7e870f59c26a65fe0ff1fb9e86f1c2b6e48e0",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ReverseWalkProperties.lean",
+      "local_path": "Scaling/ReverseWalkProperties.lean",
+      "upstream_sha256": "d5c4a6678368b7440a5f6ac61612b47488dc648fbc14bef703c9e2de41519d94",
+      "local_sha256": "b4f09d748262daf2e9f774ec22d52119cdb6e4d6a69589e839ef030ffb9b25c5",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ReverseWalkSplit.lean",
+      "local_path": "Scaling/ReverseWalkSplit.lean",
+      "upstream_sha256": "0ef035b04c901c7346709aa90ba93207172074fdfb037ab121050baf3f9ee596",
+      "local_sha256": "219e4f71addc1fc6b99aa1d6ff1399dcc37f14591e6e6fed81878803438dbd02",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/SimplePathCounts.lean",
+      "local_path": "Scaling/SimplePathCounts.lean",
+      "upstream_sha256": "b79db54321c265d4aac36e4c9762e62635ed3241d99c951ed2c1d1389d1c64a4",
+      "local_sha256": "24c3d11332b0fdcf1adcfeb12cf6f5b6446851fa1cf9ce08ea89b409cecfb1fe",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/PositiveSupport.lean",
+      "local_path": "Scaling/PositiveSupport.lean",
+      "upstream_sha256": "90b2fee578b5811dfb57623b20f2c7242d34c358762ffd53b7d819ee6037facf",
+      "local_sha256": "dae43a5d61e2ac72bc2ce30d302c2c9a2eda7a70155a6eb19b7d39aaff3e059d",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    },
+    {
+      "upstream_path": "MinCostFlow/Scaling/ReverseWalk.lean",
+      "local_path": "Scaling/ReverseWalk.lean",
+      "upstream_sha256": "c67dc5a398d472d97b91758d0d9c0a911ee8a06d5914568398eb81bbda7dc6c4",
+      "local_sha256": "12d9f5dfcfdcda367766624512d38b3fd6e1cd7174352dfdc98bb4cc8f4835e0",
+      "changes": [
+        "documentation: provenance and modification notice",
+        "internal import path prefix BuyAtBulkTight.External"
+      ]
+    }
+  ],
+  "local_additions": {
+    "Audit.lean": "fe57fa9e4d536439800942108aff525cbccb3555015cd385a18994c5a68f6c96",
+    "RealOptimalPotential.lean": "1b521739375c24e0a7758169f64a09584ed9a410dc8de75560f95fa512b7dfb3"
+  },
+  "verification": {
+    "lean": "4.34.0",
+    "mathlib": "v4.34.0",
+    "command": "lake build BuyAtBulkTight.External.MinCostFlow.Audit",
+    "exit_code": 0,
+    "jobs": 2103,
+    "upstream_theorems_checked_before_local_helper": 596,
+    "total_theorems_checked": 607,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "build_log_sha256": "09bb70ddf7ac92e662b9032ba89e663b0d64a38042872122c12cf96e5edef527",
+    "upstream_sources_reversible_to_original": 59,
+    "proof_or_statement_changes_to_upstream": 0
+  }
+}
