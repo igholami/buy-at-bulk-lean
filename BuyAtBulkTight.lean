@@ -1,0 +1,57 @@
+/- Buy-at-bulk formalization and mathematical results. -/
+import BuyAtBulkTight.Spanner.GeneralAllPairs
+import BuyAtBulkTight.Spanner.WeightedSpanner
+import BuyAtBulkTight.LowerBound.GraphSize
+import BuyAtBulkTight.LowerBound.RootedIntegral
+import BuyAtBulkTight.LowerBound.PriorityLevels
+import BuyAtBulkTight.LowerBound.NodeGapBridge
+import BuyAtBulkTight.Rounding.RawRouting
+import BuyAtBulkTight.Rounding.RetentionSelection
+import BuyAtBulkTight.Rounding.ShiftAveraging
+import BuyAtBulkTight.Rounding.Simultaneous
+import BuyAtBulkTight.Rounding.NaturalLPTheorems
+import BuyAtBulkTight.Rounding.LPOptimum
+import BuyAtBulkTight.Marginal.GraphLists
+import BuyAtBulkTight.Tradeoff.NaturalLP
+import BuyAtBulkTight.Priority.Rounding
+import BuyAtBulkTight.Tariff.GraphUniversal
+import BuyAtBulkTight.Tariff.GraphMenus
+import BuyAtBulkTight.Tariff.CableApproximation
+import BuyAtBulkTight.LowerBound.SetCoverReduction
+import BuyAtBulkTight.LowerBound.UnitDemand
+import BuyAtBulkTight.Rounding.RealOptimum
+import BuyAtBulkTight.LowerBound.ExactEdgeGap
+import BuyAtBulkTight.Priority.CutRounding
+import BuyAtBulkTight.Tariff.OracleOptimum
+import BuyAtBulkTight.Tariff.GraphTotals
+import BuyAtBulkTight.Tariff.GraphCables
+import BuyAtBulkTight.Tariff.QueryDependence
+import BuyAtBulkTight.Solver.GraphSolverRounding
+import BuyAtBulkTight.Solver.SequentialSolver
+import BuyAtBulkTight.External.MinCostFlow.IPM.IntegralOptimum
+import BuyAtBulkTight.External.MinCostFlow.Scaling.IntegralOptimality
+import BuyAtBulkTight.External.MinCostFlow.Scaling.StrongDuality
+import BuyAtBulkTight.External.MinCostFlow.RealOptimalPotential
+import BuyAtBulkTight.Solver.SequentialOriginalRounding
+import BuyAtBulkTight.Solver.SequentialNetworkBounds
+import BuyAtBulkTight.Spanner.PathFamilyAdapterAvailable
+
+import BuyAtBulkTight.Marginal.PriceIndependence
+
+import BuyAtBulkTight.Solver.SparseOriginalRounding
+
+import BuyAtBulkTight.Solver.SparseOriginalCompact
+
+import BuyAtBulkTight.Solver.SparseOriginalCompactOutput
+
+import BuyAtBulkTight.Solver.SparseGraphOnly
+import BuyAtBulkTight.LowerBound.NodeCommonSink
+import BuyAtBulkTight.LowerBound.EdgePaidPath
+import BuyAtBulkTight.Spanner.ClassifiedBallRoutes
+import BuyAtBulkTight.Solver.SequentialPositiveCoordinateBounds
+import BuyAtBulkTight.Solver.SparseIntegerPrices
+import BuyAtBulkTight.Solver.ResidualPotentialMagnitude
+import BuyAtBulkTight.Main
+import BuyAtBulkTight.Marginal.GraphPriceIndependence
+import BuyAtBulkTight.Solver.OriginalParameterBounds
+import BuyAtBulkTight.Solver.SparseOracleMagnitude

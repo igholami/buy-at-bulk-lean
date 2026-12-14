@@ -1,6 +1,7 @@
 name = "buyAtBulk"
 version = "0.1.0"
-defaultTargets = ["BuyAtBulk"]
+defaultTargets = ["BuyAtBulk", "BuyAtBulkTight"]
+weakLeanArgs = ["-j1"]
 
 [[require]]
 name = "mathlib"
@@ -10,6 +11,10 @@ rev = "v4.34.0"
 [[lean_lib]]
 name = "BuyAtBulk"
 globs = ["BuyAtBulk.*"]
+
+[[lean_lib]]
+name = "BuyAtBulkTight"
+globs = ["BuyAtBulkTight.*"]
 
 [leanOptions]
 autoImplicit = false

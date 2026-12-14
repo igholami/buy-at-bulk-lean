@@ -1,5 +1,6 @@
 import BuyAtBulk.Computation.Runtime.OriginalRuntime
 import BuyAtBulk.Computation.Runtime.OriginalEncodingBridge
+import BuyAtBulk.Computation.Runtime.PolynomialBudget
 
 /-! A uniform polynomial bound for the fully closed graph-only approximation
 program, measured in an explicit signed-integer-array binary input encoding. -/
@@ -10,80 +11,12 @@ namespace BuyAtBulk.Computation.Runtime.Original
 open Rational BuyAtBulk.Computation.StoredOriginal PolynomialBudget
 namespace Polynomial
 
-open Lean Meta Elab Tactic in
-private partial def reifyOriginal (cache : IO.Ref (Std.HashMap Lean.Expr Lean.Expr)) (k : ℕ) (symbols : Array Lean.Expr) (value : Lean.Expr) : MetaM Lean.Expr := do
-  let value := value.consumeMData
-  if let some term := (←cache.get)[value]? then return term
-  let result ← do
-    for i in [:symbols.size] do
-      if value == symbols[i]! then
-        let lt ← mkLt (mkNatLit i) (mkNatLit k)
-        let fin := mkApp3 (mkConst ``Fin.mk) (mkNatLit k) (mkNatLit i) (←mkDecideProof lt)
-        return mkApp2 (mkConst ``Term.parameter) (mkNatLit k) fin
-    if let .lit (.natVal c) := value then
-      return mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit c)
-    let name := value.getAppFn.constName?
-    let args := value.getAppArgs
-    if name == some ``Nat.add || name == some ``HAdd.hAdd then
-      return mkApp3 (mkConst ``Term.plus) (mkNatLit k)
-        (←reifyOriginal cache k symbols args[args.size-2]!) (←reifyOriginal cache k symbols args[args.size-1]!)
-    if name == some ``Nat.mul || name == some ``HMul.hMul then
-      return mkApp3 (mkConst ``Term.times) (mkNatLit k)
-        (←reifyOriginal cache k symbols args[args.size-2]!) (←reifyOriginal cache k symbols args[args.size-1]!)
-    if name == some ``Nat.pow || name == some ``HPow.hPow || name == some ``Pow.pow then
-      let exponent ← whnf args[args.size-1]!
-      if let some n ← getNatValue? exponent then
-        return mkApp3 (mkConst ``Term.power) (mkNatLit k)
-          (←reifyOriginal cache k symbols args[args.size-2]!) (mkNatLit n)
-      throwError "original polynomial exponent must be fixed"
-    if name == some ``Nat.succ then
-      return mkApp3 (mkConst ``Term.plus) (mkNatLit k) (←reifyOriginal cache k symbols args[0]!)
-        (mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit 1))
-    if name == some ``List.sum then
-      let rec listTerm (items : Lean.Expr) : MetaM Lean.Expr := do
-        let items ← whnf items
-        if items.isAppOf ``List.nil then
-          return mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit 0)
-        if items.isAppOf ``List.cons then
-          let parts := items.getAppArgs
-          return mkApp3 (mkConst ``Term.plus) (mkNatLit k)
-            (←reifyOriginal cache k symbols parts[parts.size-2]!) (←listTerm parts[parts.size-1]!)
-        throwError "original polynomial list sum must have fixed finite spine"
-      return ← listTerm args[args.size-1]!
-    if let some unfolded ← delta? value then return ← reifyOriginal cache k symbols unfolded
-    let reduced ← whnf value
-    if reduced != value then return ← reifyOriginal cache k symbols reduced
-    throwError "unsupported original polynomial expression: {value}"
-  cache.modify fun entries => entries.insert value result
-  return result
-
-elab "original_poly_cert" : tactic => Lean.Elab.Tactic.withMainContext do
-  let goal ← Lean.Elab.Tactic.getMainGoal
-  let type ← Lean.Meta.whnf (←goal.getType)
-  unless type.isAppOfArity ``Certificate 3 do throwError "expected polynomial certificate"
-  let args := type.getAppArgs
-  let kExpr ← Lean.Meta.whnf args[0]!
-  let some k ← Lean.Meta.getNatValue? kExpr | throwError "expected fixed parameter count"
-  let parameters := args[1]!
-  let value := args[2]!
-  let mut symbols : Array Lean.Expr := #[]
-  for i in [:k] do
-    let lt ← Lean.Meta.mkLt (Lean.mkNatLit i) (Lean.mkNatLit k)
-    let fin := Lean.mkApp3 (Lean.mkConst ``Fin.mk) (Lean.mkNatLit k) (Lean.mkNatLit i) (←Lean.Meta.mkDecideProof lt)
-    symbols := symbols.push (←Lean.Meta.whnf (Lean.mkApp parameters fin))
-  let cache ← IO.mkRef ({} : Std.HashMap Lean.Expr Lean.Expr)
-  let term ← reifyOriginal cache k symbols value
-  goal.assign (Lean.mkAppN (Lean.mkConst ``Certificate.mk)
-    #[kExpr,parameters,value,term,←Lean.Meta.mkEqRefl value])
-  Lean.Elab.Tactic.replaceMainGoal []
-
-
 def parameters (n r h m L : ℕ) (i : Fin 5) : ℕ :=
   if i=0 then n else if i=1 then r else if i=2 then h else if i=3 then m else L
 
-def countCertificate (n r h m L : ℕ) : Certificate (parameters n r h m L) (computationCount n r h m L+3) := by original_poly_cert
+def countCertificate (n r h m L : ℕ) : Certificate (parameters n r h m L) (computationCount n r h m L+3) := by dag_poly_cert
 
-def wordsCertificate (n r h m L : ℕ) : Certificate (parameters n r h m L) (computationWords n r h m L) := by original_poly_cert
+def wordsCertificate (n r h m L : ℕ) : Certificate (parameters n r h m L) (computationWords n r h m L) := by dag_poly_cert
 
 def countTerm : Term 5 := (countCertificate 0 0 0 0 0).term
 

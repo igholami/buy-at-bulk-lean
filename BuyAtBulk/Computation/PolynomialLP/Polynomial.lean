@@ -9,89 +9,19 @@ set_option maxRecDepth 100000
 namespace BuyAtBulk.PolynomialLP.Polynomial
 open Computation Computation.Runtime Computation.Rational PolynomialBudget
 
-/- The large composed LP expressions use a syntax-first reifier. Parameter
-identification does not normalize the entire budget at every recursive node;
-the generated equality is still checked by the kernel. -/
-open Lean Meta Elab Tactic in
-private partial def reifyLP (cache : IO.Ref (Std.HashMap Lean.Expr Lean.Expr)) (k : ℕ) (symbols : Array Lean.Expr) (value : Lean.Expr) : MetaM Lean.Expr := do
-  if let some result := (←cache.get)[value]? then return result
-  let result ← do
-    let value := value.consumeMData
-    for i in [:symbols.size] do
-      if value == symbols[i]! then
-        let lt ← mkLt (mkNatLit i) (mkNatLit k)
-        let fin := mkApp3 (mkConst ``Fin.mk) (mkNatLit k) (mkNatLit i) (←mkDecideProof lt)
-        return mkApp2 (mkConst ``Term.parameter) (mkNatLit k) fin
-    if let .lit (.natVal c) := value then
-      return mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit c)
-    let name := value.getAppFn.constName?
-    let args := value.getAppArgs
-    if name == some ``Nat.add || name == some ``HAdd.hAdd then
-      return mkApp3 (mkConst ``Term.plus) (mkNatLit k)
-        (←reifyLP cache k symbols args[args.size-2]!) (←reifyLP cache k symbols args[args.size-1]!)
-    if name == some ``Nat.mul || name == some ``HMul.hMul then
-      return mkApp3 (mkConst ``Term.times) (mkNatLit k)
-        (←reifyLP cache k symbols args[args.size-2]!) (←reifyLP cache k symbols args[args.size-1]!)
-    if name == some ``Nat.pow || name == some ``HPow.hPow || name == some ``Pow.pow then
-      let exponent ← whnf args[args.size-1]!
-      if let some n ← getNatValue? exponent then
-        return mkApp3 (mkConst ``Term.power) (mkNatLit k)
-          (←reifyLP cache k symbols args[args.size-2]!) (mkNatLit n)
-      throwError "LP polynomial exponent must be fixed"
-    if name == some ``Nat.succ then
-      return mkApp3 (mkConst ``Term.plus) (mkNatLit k) (←reifyLP cache k symbols args[0]!)
-        (mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit 1))
-    if name == some ``List.sum then
-      let rec listTerm (items : Lean.Expr) : MetaM Lean.Expr := do
-        let items ← whnf items
-        if items.isAppOf ``List.nil then
-          return mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit 0)
-        if items.isAppOf ``List.cons then
-          let parts := items.getAppArgs
-          return mkApp3 (mkConst ``Term.plus) (mkNatLit k)
-            (←reifyLP cache k symbols parts[parts.size-2]!) (←listTerm parts[parts.size-1]!)
-        throwError "LP polynomial list sum must have fixed finite spine"
-      return ← listTerm args[args.size-1]!
-    if let some unfolded ← Lean.Meta.delta? value then return ← reifyLP cache k symbols unfolded
-    let reduced ← whnf value
-    if reduced != value then return ← reifyLP cache k symbols reduced
-    throwError "unsupported LP polynomial expression: {value}"
-  cache.modify fun known => known.insert value result
-  return result
-
-elab "lp_poly_cert" : tactic => Lean.Elab.Tactic.withMainContext do
-  let goal ← Lean.Elab.Tactic.getMainGoal
-  let type ← Lean.Meta.whnf (←goal.getType)
-  unless type.isAppOfArity ``Certificate 3 do throwError "expected polynomial certificate"
-  let args := type.getAppArgs
-  let kExpr ← Lean.Meta.whnf args[0]!
-  let some k ← Lean.Meta.getNatValue? kExpr | throwError "expected fixed parameter count"
-  let parameters := args[1]!
-  let value := args[2]!
-  let mut symbols : Array Lean.Expr := #[]
-  for i in [:k] do
-    let lt ← Lean.Meta.mkLt (Lean.mkNatLit i) (Lean.mkNatLit k)
-    let fin := Lean.mkApp3 (Lean.mkConst ``Fin.mk) (Lean.mkNatLit k) (Lean.mkNatLit i) (←Lean.Meta.mkDecideProof lt)
-    symbols := symbols.push (←Lean.Meta.whnf (Lean.mkApp parameters fin))
-  let cache ← IO.mkRef ({} : Std.HashMap Lean.Expr Lean.Expr)
-  let term ← reifyLP cache k symbols value
-  goal.assign (Lean.mkAppN (Lean.mkConst ``Certificate.mk)
-    #[kExpr,parameters,value,term,←Lean.Meta.mkEqRefl value])
-  Lean.Elab.Tactic.replaceMainGoal []
-
 def parameters (n m B : ℕ) (i : Fin 3) : ℕ := if i=0 then n else if i=1 then m else B
 
 def optimizerCount (n m B : ℕ) : Certificate (parameters n m B)
-    (PolynomialLP.optimizerCount n m B) := by lp_poly_cert
+    (PolynomialLP.optimizerCount n m B) := by dag_poly_cert
 
 def optimizerWords (n m B : ℕ) : Certificate (parameters n m B)
-    (PolynomialLP.optimizerWords n m B) := by lp_poly_cert
+    (PolynomialLP.optimizerWords n m B) := by dag_poly_cert
 
 def compactCount (n h L : ℕ) : Certificate (parameters n h L)
-    (CompactEncoding.solveCount n h L) := by lp_poly_cert
+    (CompactEncoding.solveCount n h L) := by dag_poly_cert
 
 def compactWords (n h L : ℕ) : Certificate (parameters n h L)
-    (CompactEncoding.solveWords n h L) := by lp_poly_cert
+    (CompactEncoding.solveWords n h L) := by dag_poly_cert
 
 def optimizerCountTerm : Term 3 := (optimizerCount 0 0 0).term
 def optimizerWordsTerm : Term 3 := (optimizerWords 0 0 0).term

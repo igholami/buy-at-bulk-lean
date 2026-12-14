@@ -160,4 +160,88 @@ elab "poly_cert" : tactic => Lean.Elab.Tactic.withMainContext do
   goal.assign proof
   Lean.Elab.Tactic.replaceMainGoal []
 
+/-! The syntax-first shared reifier keeps memoization behind a function
+boundary: a successful early return from the uncached worker must still
+pass through the cache insertion. Leading lets and head beta redexes are
+exposed one step at a time. The generated explicit syntax/equality
+certificate is checked by the kernel. -/
+
+open Lean Meta Elab Tactic in
+private partial def reifyDAG (cache : IO.Ref (Std.HashMap Lean.Expr Lean.Expr)) (k : ℕ) (symbols : Array Lean.Expr) (value : Lean.Expr) : MetaM Lean.Expr := do
+  if let some result := (←cache.get)[value]? then return result
+  -- A function boundary keeps the worker's early returns from bypassing the
+  -- cache update below. A nested `let result ← do ...` does not do that.
+  let uncached (_ : Unit) : MetaM Lean.Expr := do
+    let value := value.consumeMData
+    if let .letE _ _ assigned body _ := value then
+      return ← reifyDAG cache k symbols (body.instantiate1 assigned)
+    if value.isHeadBetaTarget then
+      return ← reifyDAG cache k symbols value.headBeta
+    for i in [:symbols.size] do
+      if value == symbols[i]! then
+        let lt ← mkLt (mkNatLit i) (mkNatLit k)
+        let fin := mkApp3 (mkConst ``Fin.mk) (mkNatLit k) (mkNatLit i) (←mkDecideProof lt)
+        return mkApp2 (mkConst ``Term.parameter) (mkNatLit k) fin
+    if let .lit (.natVal c) := value then
+      return mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit c)
+    let name := value.getAppFn.constName?
+    let args := value.getAppArgs
+    if name == some ``Nat.add || name == some ``HAdd.hAdd then
+      return mkApp3 (mkConst ``Term.plus) (mkNatLit k)
+        (←reifyDAG cache k symbols args[args.size-2]!) (←reifyDAG cache k symbols args[args.size-1]!)
+    if name == some ``Nat.mul || name == some ``HMul.hMul then
+      return mkApp3 (mkConst ``Term.times) (mkNatLit k)
+        (←reifyDAG cache k symbols args[args.size-2]!) (←reifyDAG cache k symbols args[args.size-1]!)
+    if name == some ``Nat.pow || name == some ``HPow.hPow || name == some ``Pow.pow then
+      let exponent ← whnf args[args.size-1]!
+      if let some n ← getNatValue? exponent then
+        return mkApp3 (mkConst ``Term.power) (mkNatLit k)
+          (←reifyDAG cache k symbols args[args.size-2]!) (mkNatLit n)
+      throwError "Polynomial exponent must be fixed"
+    if name == some ``Nat.succ then
+      return mkApp3 (mkConst ``Term.plus) (mkNatLit k) (←reifyDAG cache k symbols args[0]!)
+        (mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit 1))
+    if name == some ``List.sum then
+      let rec listTerm (items : Lean.Expr) : MetaM Lean.Expr := do
+        let items ← whnf items
+        if items.isAppOf ``List.nil then
+          return mkApp2 (mkConst ``Term.constant) (mkNatLit k) (mkNatLit 0)
+        if items.isAppOf ``List.cons then
+          let parts := items.getAppArgs
+          return mkApp3 (mkConst ``Term.plus) (mkNatLit k)
+            (←reifyDAG cache k symbols parts[parts.size-2]!) (←listTerm parts[parts.size-1]!)
+        throwError "Polynomial list sum must have fixed finite spine"
+      return ← listTerm args[args.size-1]!
+    if let some unfolded ← Lean.Meta.delta? value then return ← reifyDAG cache k symbols unfolded
+    let reduced ← whnf value
+    if reduced != value then return ← reifyDAG cache k symbols reduced
+    throwError "Unsupported polynomial expression: {value}"
+  let result ← uncached ()
+  cache.modify fun known => known.insert value result
+  return result
+
+elab "dag_poly_cert" : tactic => Lean.Elab.Tactic.withMainContext do
+  let goal ← Lean.Elab.Tactic.getMainGoal
+  let type ← Lean.Meta.whnf (←goal.getType)
+  unless type.isAppOfArity ``Certificate 3 do throwError "expected polynomial certificate"
+  let args := type.getAppArgs
+  let kExpr ← Lean.Meta.whnf args[0]!
+  let some k ← Lean.Meta.getNatValue? kExpr | throwError "expected fixed parameter count"
+  let parameters := args[1]!
+  let value := args[2]!
+  let mut symbols : Array Lean.Expr := #[]
+  for i in [:k] do
+    let lt ← Lean.Meta.mkLt (Lean.mkNatLit i) (Lean.mkNatLit k)
+    let fin := Lean.mkApp3 (Lean.mkConst ``Fin.mk) (Lean.mkNatLit k) (Lean.mkNatLit i) (←Lean.Meta.mkDecideProof lt)
+    symbols := symbols.push (←Lean.Meta.whnf (Lean.mkApp parameters fin))
+  let cache ← IO.mkRef ({} : Std.HashMap Lean.Expr Lean.Expr)
+  let term ← reifyDAG cache k symbols value
+  goal.assign (Lean.mkAppN (Lean.mkConst ``Certificate.mk)
+    #[kExpr,parameters,value,term,←Lean.Meta.mkEqRefl value])
+  Lean.Elab.Tactic.replaceMainGoal []
+
+/-- Compatibility names used by the existing polynomial-bound modules. -/
+macro "lp_poly_cert" : tactic => `(tactic| dag_poly_cert)
+macro "original_poly_cert" : tactic => `(tactic| dag_poly_cert)
+
 end BuyAtBulk.Computation.Runtime.PolynomialBudget
